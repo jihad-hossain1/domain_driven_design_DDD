@@ -72,7 +72,7 @@ Implements the interfaces defined in the domain/application layers.
 - **AppError**: Standardized application errors.
 
 ## Tech Stack
-- **Language**: JavaScript
+- **Language**: TypeScript
 - **Framework**: Express.js
 - **Database**: MySQL with Drizzle ORM
 - **Testing**: Jest + Supertest

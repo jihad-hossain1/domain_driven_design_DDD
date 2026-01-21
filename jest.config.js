@@ -1,5 +1,11 @@
-export default {
+module.exports = {
+  preset: "ts-jest",
   testEnvironment: "node",
-  testMatch: ["**/src/__tests__/**/*.test.js"],
-  transform: {},
+  transform: {
+    "^.+\\.ts$": "ts-jest",
+  },
+  moduleNameMapper: {
+    "^@src/(.*)$": "<rootDir>/src/$1"
+  },
+  testMatch: ["**/src/__tests__/**/*.test.ts"],
 };

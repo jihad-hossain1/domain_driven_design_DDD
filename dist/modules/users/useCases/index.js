@@ -1,0 +1,17 @@
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+exports.loginUserController = exports.createUserController = void 0;
+const sqlUserRepository_1 = require("../../../modules/users/infra/persistence/sqlUserRepository");
+const createUserUseCase_1 = require("../../../modules/users/useCases/createUserUseCase");
+const createUserController_1 = require("../../../modules/users/useCases/createUserController");
+const loginUserUseCase_1 = require("../../../modules/users/useCases/loginUserUseCase");
+const loginUserController_1 = require("../../../modules/users/useCases/loginUserController");
+const authService_1 = require("../../../modules/users/services/authService");
+const authService = new authService_1.AuthService();
+const userRepo = new sqlUserRepository_1.SqlUserRepository();
+const createUserUseCase = new createUserUseCase_1.CreateUserUseCase(userRepo);
+const loginUserUseCase = new loginUserUseCase_1.LoginUserUseCase(userRepo, authService);
+const createUserController = new createUserController_1.CreateUserController(createUserUseCase);
+exports.createUserController = createUserController;
+const loginUserController = new loginUserController_1.LoginUserController(loginUserUseCase);
+exports.loginUserController = loginUserController;
