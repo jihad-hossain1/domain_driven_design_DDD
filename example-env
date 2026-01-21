@@ -1,0 +1,7 @@
+SERVER_PORT=3013
+JWT_SECRET='supersecret'
+DB_HOST='localhost'
+DB_USER='admin'
+DB_PASSWORD='admin'
+DB_NAME='todo_ddd_db'
+DB_CONNECTION_LIMIT=10
